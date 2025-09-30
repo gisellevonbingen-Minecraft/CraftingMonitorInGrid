@@ -2,9 +2,13 @@
 	"required": true,
 	"package": "giselle.rs_cmig.common.mixin",
 	"minVersion": "0.0.0",
-	"compatibilityLevel": "JAVA_8",
+	"compatibilityLevel": "JAVA_21",
 	"client": [],
-	"mixins": [],
+	"mixins": [
+		"AbstractGridContainerMenuAccessor",
+		"NetworkItemContextImplMixin",
+		"WirelessGridMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	}

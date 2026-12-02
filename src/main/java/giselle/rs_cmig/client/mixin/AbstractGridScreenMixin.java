@@ -24,17 +24,28 @@ public abstract class AbstractGridScreenMixin<T extends AbstractGridContainerMen
 	}
 
 	private LevelBlockPos rs_cmig$autocraftingMonitor;
+	private AutocraftingMonitorButton button;
 
 	@Inject(method = "init", at = @At("TAIL"), remap = false)
 	private void init(int rows, CallbackInfo ci)
 	{
-		this.addSideButton(new AutocraftingMonitorButton(this::rs_cmig$getAutocraftingMonitor));
+		if (this.button != null && this.rs_cmig$autocraftingMonitor != null)
+		{
+			this.addSideButton(this.button);
+		}
+
 	}
 
 	@Override
 	public void rs_cmig$setAutocraftingMonitor(LevelBlockPos autocraftingMonitor)
 	{
 		this.rs_cmig$autocraftingMonitor = autocraftingMonitor;
+
+		if (this.button == null && autocraftingMonitor != null)
+		{
+			this.addSideButton(this.button = new AutocraftingMonitorButton(this::rs_cmig$getAutocraftingMonitor));
+		}
+
 	}
 
 	@Override

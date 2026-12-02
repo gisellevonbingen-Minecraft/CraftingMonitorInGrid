@@ -64,11 +64,11 @@ public class RS_CMIG
 
 	public static void startMonitoring(ServerPlayerEntity player, INetwork network)
 	{
-		CraftingMonitorTile craftingMontior = RS_CMIG.findCraftingMontior(network);
+		CraftingMonitorTile craftingMonitor = RS_CMIG.findCraftingMonitor(network);
 
-		if (craftingMontior != null)
+		if (craftingMonitor != null)
 		{
-			CraftingMonitorListener listener = new CraftingMonitorListener(player, network, craftingMontior.getNode());
+			CraftingMonitorListener listener = new CraftingMonitorListener(player, network, craftingMonitor.getNode());
 			getMonitorings(player).add(listener);
 			network.getCraftingManager().addListener(listener);
 		}
@@ -78,9 +78,9 @@ public class RS_CMIG
 	public static void stopMonitoring(ServerPlayerEntity player, INetwork network)
 	{
 		List<CraftingMonitorListener> list = getMonitorings(player);
-		List<CraftingMonitorListener> filetered = list.stream().filter(l -> l.getNetwork() == network).collect(Collectors.toList());
+		List<CraftingMonitorListener> filtered = list.stream().filter(l -> l.getNetwork() == network).collect(Collectors.toList());
 
-		for (CraftingMonitorListener listener : filetered)
+		for (CraftingMonitorListener listener : filtered)
 		{
 			network.getCraftingManager().removeListener(listener);
 			list.remove(listener);
@@ -102,12 +102,12 @@ public class RS_CMIG
 
 	public static void openGui(ServerPlayerEntity player, INetwork network)
 	{
-		CraftingMonitorTile craftingMonitor = RS_CMIG.findCraftingMontior(network);
+		CraftingMonitorTile craftingMonitor = RS_CMIG.findCraftingMonitor(network);
 		CraftingMonitorNetworkNode node = craftingMonitor.getNode();
 		RS_CMIG.NETWORK_HANDLER.sendTo(player, new CCraftingMonitorOpenResultMessage(new LevelBlockPos(node.getNetwork()), node.getTitle()));
 	}
 
-	public static CraftingMonitorTile findCraftingMontior(INetwork network)
+	public static CraftingMonitorTile findCraftingMonitor(INetwork network)
 	{
 		CraftingMonitorNetworkNode node = NOCDE_CACHE.get(network);
 
@@ -129,7 +129,7 @@ public class RS_CMIG
 
 		}
 
-		CraftingMonitorTile craftingMonitorBlockEntity = findCraftingMontior0(network);
+		CraftingMonitorTile craftingMonitorBlockEntity = findCraftingMonitor0(network);
 
 		if (craftingMonitorBlockEntity != null)
 		{
@@ -143,7 +143,7 @@ public class RS_CMIG
 		return craftingMonitorBlockEntity;
 	}
 
-	private static CraftingMonitorTile findCraftingMontior0(INetwork network)
+	private static CraftingMonitorTile findCraftingMonitor0(INetwork network)
 	{
 		if (network == null)
 		{

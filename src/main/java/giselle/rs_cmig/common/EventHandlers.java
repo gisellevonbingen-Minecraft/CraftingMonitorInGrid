@@ -20,7 +20,7 @@ public class EventHandlers
 			{
 				INetwork network = grid.getNetwork();
 
-				if (RS_CMIG.findCraftingMontior(network) != null)
+				if (RS_CMIG.findCraftingMonitor(network) != null)
 				{
 					RS_CMIG.NETWORK_HANDLER.sendTo(player, new CGridShowButtonMessage(new LevelBlockPos(network), container.containerId));
 				}

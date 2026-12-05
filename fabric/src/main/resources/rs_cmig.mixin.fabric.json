@@ -1,7 +1,7 @@
 {
 	"required": true,
 	"package": "giselle.rs_cmig.fabric.mixin",
-	"compatibilityLevel": "JAVA_21",
+	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"ServerPlayerMixin"
 	],
@@ -10,6 +10,5 @@
 	],
 	"injectors": {
 		"defaultRequire": 1
-	},
-	"refmap": "rs_cmig.mixin.refmap.json"
+	}
 }

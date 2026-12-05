@@ -6,9 +6,9 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 import com.refinedmods.refinedstorage.common.api.grid.Grid;
 import com.refinedmods.refinedstorage.common.grid.AbstractGridContainerMenu;
 
-@Mixin(value = AbstractGridContainerMenu.class, remap = false)
+@Mixin(AbstractGridContainerMenu.class)
 public interface AbstractGridContainerMenuAccessor
 {
-	@Accessor(value = "grid", remap = false)
+	@Accessor("grid")
 	Grid getGrid();
 }

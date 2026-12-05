@@ -70,7 +70,7 @@ public class CommonEventHandlers
 
 		if (network != null)
 		{
-			var autocraftingMonitor = RS_CMIG.findAutocraftingMonitor(player.server, network);
+			var autocraftingMonitor = RS_CMIG.findAutocraftingMonitor(player.level().getServer(), network);
 
 			if (autocraftingMonitor != null)
 			{
@@ -110,7 +110,7 @@ public class CommonEventHandlers
 			}
 			else if (gridSource.type() == GridSource.Type.BlockEntity)
 			{
-				BlockEntity blockEntity = gridSource.position().blockEntity(player.server);
+				BlockEntity blockEntity = gridSource.position().blockEntity(player.level().getServer());
 
 				if (blockEntity instanceof AbstractGridBlockEntity && blockEntity instanceof MenuProvider menuProvider)
 				{
@@ -120,7 +120,7 @@ public class CommonEventHandlers
 			}
 			else if (gridSource.type() == GridSource.Type.SlotReference)
 			{
-				ItemStack stack = gridSource.slotReference().resolve(player).orElse(null);
+				ItemStack stack = gridSource.slotReference().get(player);
 
 				if (stack == null || stack.isEmpty())
 				{

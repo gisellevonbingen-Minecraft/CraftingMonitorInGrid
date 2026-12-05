@@ -9,10 +9,10 @@ import giselle.rs_cmig.common.CommonEventHandlers;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 
-@Mixin(value = ServerPlayer.class, remap = true)
+@Mixin(ServerPlayer.class)
 public abstract class ServerPlayerMixin
 {
-	@Inject(method = "initMenu", remap = true, at = @At("TAIL"))
+	@Inject(method = "initMenu", at = @At("TAIL"))
 	private void rs_cmig$onMenuInitialized(AbstractContainerMenu menu, CallbackInfo ci)
 	{
 		CommonEventHandlers.onPlayerContainerOpen((ServerPlayer) (Object) this, menu);

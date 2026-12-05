@@ -13,18 +13,18 @@ import giselle.rs_cmig.common.LevelBlockPos;
 import giselle.rs_cmig.common.RS_CMIG;
 import giselle.rs_cmig.common.network.SAutocraftingMonitorOpenRequestMessage;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class AutocraftingMonitorButton extends AbstractSideButtonWidget
 {
 	private static final MutableComponent TITLE = Blocks.INSTANCE.getAutocraftingMonitor().get(Blocks.COLOR).getName();
 	private static final Component HELP_ON = Component.translatable("gui.rs_cmig.autocrafting_monitor.on").withStyle(ChatFormatting.GRAY);
 	private static final Component HELP_OFF = Component.translatable("gui.rs_cmig.autocrafting_monitor.off").withStyle(ChatFormatting.GRAY);
-	private static final ResourceLocation TEXTURE_OFF = RS_CMIG.rl("widget/side_button/grid/autocrafting_monitor/off");
-	private static final ResourceLocation TEXTURE_ON = RS_CMIG.rl("widget/side_button/grid/autocrafting_monitor/on");
+	private static final Identifier TEXTURE_OFF = RS_CMIG.rl("widget/side_button/grid/autocrafting_monitor/off");
+	private static final Identifier TEXTURE_ON = RS_CMIG.rl("widget/side_button/grid/autocrafting_monitor/on");
 
 	private final int containerId;
 
@@ -46,15 +46,15 @@ public class AutocraftingMonitorButton extends AbstractSideButtonWidget
 	}
 
 	@Override
-	public void renderWidget(GuiGraphics arg0, int arg1, int arg2, float arg3)
+	public void extractContents(GuiGraphicsExtractor arg0, int arg1, int arg2, float arg3)
 	{
 		this.active = ClientEventHandlers.getAutocraftingMonitor(this.containerId) != null;
 
-		super.renderWidget(arg0, arg1, arg2, arg3);
+		super.extractContents(arg0, arg1, arg2, arg3);
 	}
 
 	@Override
-	protected ResourceLocation getSprite()
+	protected Identifier getSprite()
 	{
 		return this.active ? TEXTURE_ON : TEXTURE_OFF;
 	}

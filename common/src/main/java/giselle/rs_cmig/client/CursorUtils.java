@@ -30,7 +30,7 @@ public class CursorUtils
 		var window = minecraft.getWindow();
 		var x = Mth.clamp(cursor.x(), 0, window.getScreenWidth() - 1);
 		var y = Mth.clamp(cursor.y(), 0, window.getScreenHeight() - 1);
-		GLFW.glfwSetCursorPos(window.getWindow(), x, y);
+		GLFW.glfwSetCursorPos(window.handle(), x, y);
 	}
 
 	private record CursorPosition(double x, double y)

@@ -42,7 +42,7 @@ public class SAutocraftingMonitorOpenRequestMessage extends AbstractMessage
 
 		if (player instanceof ServerPlayer serverPlayer)
 		{
-			if (this.getAutocraftingMonitor().blockEntity(serverPlayer.server) instanceof AutocraftingMonitorBlockEntity autocraftingMonitor)
+			if (this.getAutocraftingMonitor().blockEntity(serverPlayer.level().getServer()) instanceof AutocraftingMonitorBlockEntity autocraftingMonitor)
 			{
 				CommonEventHandlers.onAutocraftingMonitorOpenRequest(serverPlayer, autocraftingMonitor);
 			}

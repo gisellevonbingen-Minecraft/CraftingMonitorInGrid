@@ -1,6 +1,6 @@
 plugins {
     id "java-library"
-    id "net.neoforged.moddev" version "2.0.77"
+    id "net.neoforged.moddev" version "2.0.141"
 }
 
 base {
@@ -34,7 +34,7 @@ neoForge {
             programArgument "--nogui"
         }
         data {
-            data()
+            clientData()
             programArguments.addAll "--mod", project.mod_id, "--all", "--output", file("src/generated/resources/").getAbsolutePath(), "--existing", rootProject.file("common/src/main/resources/").getAbsolutePath()
         }
     }
@@ -51,6 +51,6 @@ dependencies {
     implementation "curse.maven:refined-storage-243076:${refined_storage_neoforge_file}"
 
     // Optional
-    runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    runtimeOnly "curse.maven:jei-238222:${jei_file}"
     runtimeOnly "curse.maven:jade-324717:${jade_file}"
 }

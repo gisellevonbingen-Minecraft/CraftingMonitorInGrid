@@ -18,7 +18,7 @@ import giselle.rs_cmig.common.network.CSetContainerIdMessage;
 import giselle.rs_cmig.common.network.MessageBuilder;
 import giselle.rs_cmig.common.network.SAutocraftingMonitorOpenRequestMessage;
 import giselle.rs_cmig.common.network.SGridRestoreRequestMessage;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 
 public class RS_CMIG
@@ -91,9 +91,9 @@ public class RS_CMIG
 		return null;
 	}
 
-	public static ResourceLocation rl(String path)
+	public static Identifier rl(String path)
 	{
-		return ResourceLocation.fromNamespaceAndPath(MODID, path);
+		return Identifier.fromNamespaceAndPath(MODID, path);
 	}
 
 	public interface MessageRegistrar

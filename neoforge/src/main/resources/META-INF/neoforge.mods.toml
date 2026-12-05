@@ -34,7 +34,7 @@ config="${mod_id}.mixin.common.json"
 
 [[dependencies.${mod_id}]]
     modId="refinedstorage"
-    mandatory=true
+    type="required"
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"

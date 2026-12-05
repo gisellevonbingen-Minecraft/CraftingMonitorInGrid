@@ -15,7 +15,7 @@ import giselle.rs_cmig.client.screen.AutocraftingMonitorButton;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-@Mixin(AbstractStretchingScreen.class)
+@Mixin(value = AbstractStretchingScreen.class, remap = false)
 public abstract class AbstractStretchingScreenMixin<T extends AbstractBaseContainerMenu & ScreenSizeListener> extends AbstractBaseScreen<T>
 {
 	protected AbstractStretchingScreenMixin(T menu, Inventory playerInventory, Component title, int imageWidth, int imageHeight)
@@ -23,7 +23,7 @@ public abstract class AbstractStretchingScreenMixin<T extends AbstractBaseContai
 		super(menu, playerInventory, title, imageWidth, imageHeight);
 	}
 
-	@Inject(method = "init()V", at = @At("TAIL"))
+	@Inject(method = "init()V", at = @At("TAIL"), remap = false)
 	private void init(CallbackInfo ci)
 	{
 		if ((Object) this instanceof AbstractGridScreen)

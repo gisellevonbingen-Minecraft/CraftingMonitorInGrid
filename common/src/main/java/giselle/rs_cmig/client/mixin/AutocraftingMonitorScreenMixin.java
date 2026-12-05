@@ -8,7 +8,7 @@ import com.refinedmods.refinedstorage.common.autocrafting.monitor.AutocraftingMo
 
 import giselle.rs_cmig.client.IAutocraftingMonitorScreenExtension;
 
-@Mixin(AutocraftingMonitorScreen.class)
+@Mixin(value = AutocraftingMonitorScreen.class, remap = false)
 public abstract class AutocraftingMonitorScreenMixin implements IAutocraftingMonitorScreenExtension
 {
 	private OptionalInt rs_cmig$gridContainerId = OptionalInt.empty();

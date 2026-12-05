@@ -8,10 +8,10 @@ import com.refinedmods.refinedstorage.common.api.support.slotreference.PlayerSlo
 
 import giselle.rs_cmig.client.ISlotReferenceHolder;
 
-@Mixin(targets = "com.refinedmods.refinedstorage.common.support.network.item.NetworkItemContextImpl")
+@Mixin(targets = "com.refinedmods.refinedstorage.common.support.network.item.NetworkItemContextImpl", remap = false)
 public abstract class NetworkItemContextImplMixin implements ISlotReferenceHolder
 {
-	@Shadow
+	@Shadow(remap = false)
 	@Final
 	private PlayerSlotReference playerSlotReference;
 

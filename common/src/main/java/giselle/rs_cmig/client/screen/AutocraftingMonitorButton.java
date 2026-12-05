@@ -30,7 +30,7 @@ public class AutocraftingMonitorButton extends AbstractSideButtonWidget
 
 	public AutocraftingMonitorButton(int containerId)
 	{
-		super(b ->
+		super(_ ->
 		{
 			LevelBlockPos autocraftingMonitor = ClientEventHandlers.getAutocraftingMonitor(containerId);
 

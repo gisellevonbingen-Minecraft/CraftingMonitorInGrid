@@ -9,10 +9,10 @@ import com.refinedmods.refinedstorage.common.api.support.network.item.NetworkIte
 import giselle.rs_cmig.client.INetworkItemContextHolder;
 
 @Pseudo
-@Mixin(targets = {"com.refinedmods.refinedstorage.common.grid.WirelessGrid", "com.refinedmods.refinedstorage.quartzarsenal.common.wirelesscraftinggrid.WirelessCraftingGrid"})
+@Mixin(targets = {"com.refinedmods.refinedstorage.common.grid.WirelessGrid", "com.refinedmods.refinedstorage.quartzarsenal.common.wirelesscraftinggrid.WirelessCraftingGrid"}, remap = false)
 public abstract class WirelessGridMixin implements INetworkItemContextHolder
 {
-	@Shadow
+	@Shadow(remap = false)
 	NetworkItemContext context;
 
 	@Override

@@ -10,13 +10,13 @@ import giselle.rs_cmig.common.ClientEventHandlers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
-@Mixin(Minecraft.class)
+@Mixin(value = Minecraft.class, remap = false)
 public abstract class MinecraftMixin
 {
-	@Shadow
+	@Shadow(remap = false)
 	Screen screen;
 
-	@Inject(method = "setScreen", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;removed()V"))
+	@Inject(method = "setScreen", remap = false, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/Screen;removed()V", remap = false))
 	private void rs_cmig$onScreenClosing(Screen nextScreen, CallbackInfo ci)
 	{
 		if (this.screen != nextScreen)

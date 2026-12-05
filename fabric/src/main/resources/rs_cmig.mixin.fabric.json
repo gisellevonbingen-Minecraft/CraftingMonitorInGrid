@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "giselle.rs_cmig.fabric.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"ServerPlayerMixin"
+	],
+	"client": [
+		"MinecraftMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"refmap": "rs_cmig.mixin.refmap.json"
+}

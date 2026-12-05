@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "${mod_id}",
+	"version": "${mod_version}",
+	"name": "${mod_name}",
+	"description": "${mod_description}",
+	"authors": [
+		"gisellevonbingen"
+	],
+	"contact": {
+		"homepage": "${mod_homepage}",
+		"sources": "${mod_source}",
+		"issues": "${mod_issues}"
+	},
+	"license": "${mod_license}",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"giselle.rs_cmig.fabric.RS_CMIGFabric"
+		]
+	},
+	"mixins": [
+		"${mod_id}.mixin.common.json",
+		"${mod_id}.mixin.client.json",
+		"${mod_id}.mixin.fabric.json"
+	],
+	"depends": {
+		"minecraft": "${mc_version}",
+		"fabricloader": ">=${fabric_loader_version}",
+		"fabric-api": "*",
+		"refinedstorage": "*"
+	}
+}

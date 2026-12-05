@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "giselle.rs_cmig.client.mixin",
+	"minVersion": "0.0.0",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"AbstractStretchingScreenMixin",
+		"AutocraftingMonitorScreenMixin"
+	],
+	"mixins": [],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"refmap": "rs_cmig.mixin.refmap.json"
+}

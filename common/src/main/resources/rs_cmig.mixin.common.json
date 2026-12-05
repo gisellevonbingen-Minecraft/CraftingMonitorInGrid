@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "giselle.rs_cmig.common.mixin",
+	"minVersion": "0.0.0",
+	"compatibilityLevel": "JAVA_21",
+	"client": [],
+	"mixins": [
+		"AbstractGridContainerMenuAccessor",
+		"NetworkItemContextImplMixin",
+		"WirelessGridMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"refmap": "rs_cmig.mixin.refmap.json"
+}
